@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chat Box</title>
+    <style>
+        /* Basic styling for the body */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        /* Chat container */
+        .chat-container {
+            width: 100%;
+            max-width: 400px;
+            height: 90vh;
+            background: linear-gradient(to top, rgba(0,0,0,0.5)50%,rgba(0,0,0,0.5)50%), url(CHAT\ BOX.jpg);
+            border-radius: 15px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Header with contact name */
+        .chat-header {
+            background-color: #007bff;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+        }
+
+        /* Chat area */
+        .chat-box {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* Custom styling for chat bubbles */
+        .message {
+            padding: 10px 15px;
+            border-radius: 20px;
+            max-width: 70%;
+            font-size: 14px;
+            line-height: 1.5;
+            white-space: pre-line; /* Allows multi-line display */
+        }
+
+        .user-message {
+            align-self: flex-end;
+            background-color: #007bff;
+            color: #fff;
+            border-bottom-right-radius: 0;
+        }
+
+        .bot-message {
+            align-self: flex-start;
+            background-color: #e1e1e1;
+            color: #333;
+            border-bottom-left-radius: 0;
+        }
+
+        /* Styling for input section */
+        .input-box {
+            display: flex;
+            padding: 10px;
+            border-top: 1px solid #ddd;
+            background-color: #f8f8f8;
+        }
+
+        .input-box input {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 20px;
+            outline: none;
+            font-size: 14px;
+            background-color: #f0f0f0;
+            margin-right: 5px;
+        }
+
+        .input-box button {
+            background-color: #007bff;
+            border: none;
+            color: #fff;
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .input-box button:hover {
+            background-color: #0056b3;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <!-- Header with contact name -->
+        <div class="chat-header">
+            AI FARMERS FRIEND
+        </div>
+        <div class="chat-box" id="chat-box">
+            <!-- Chat messages will appear here -->
+        </div>
+        <div class="input-box">
+            <input type="text" id="user-input" placeholder="Type a message..." />
+            <button onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+
+    <script>
+        // Function to add messages to the chat box
+        function appendMessage(message, sender) {
+            const chatBox = document.getElementById("chat-box");
+            const messageDiv = document.createElement("div");
+            messageDiv.className = "message " + (sender === "user" ? "user-message" : "bot-message");
+            messageDiv.textContent = message;
+            chatBox.appendChild(messageDiv);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        // Function to send user message and get bot response
+        function sendMessage() {
+            const userInput = document.getElementById("user-input").value.trim();
+            if (userInput === "") return;
+
+            // Display user message
+            appendMessage(userInput, "user");
+            document.getElementById("user-input").value = "";
+
+            // Simulate bot response
+            setTimeout(() => {
+                const botResponse = getBotResponse(userInput);
+                appendMessage(botResponse, "bot");
+            }, 1000);
+        }
+
+        // Example bot response logic with multi-line responses
+        function getBotResponse(userMessage) {
+            const responses = {
+                "hii":[
+                    "hello how can i help you..."
+                ],
+                "tomato planted today":[
+                    "date:21/11/24   planted seeds",
+                    "date:1/12/24  check for germination,keep soil moist",
+                    "date:19/12/24  start ferilizing lightly,thin seedlings",
+                    "date:Early jan  transplant seedlings outdoors(if ready)",
+                    "date:feb 2025  expect flowering switvh to phosphorous-rich fertiilizer",
+                    "date:mar 2025+  expect fruit development,regular harvesting"
+                ],
+                "how are you": [
+                    "I'm just a bot, but I'm here to help!",
+                    "Let me know how I can assist you today."
+                ],
+                "bye": ["Goodbye! Have a great day!"],
+                "help": ["I’m here to help! Ask me anything."]
+            };
+
+            // Get response array or default response
+            const replyArray = responses[userMessage.toLowerCase()] || ["I'm not sure how to respond to that."];
+
+            // Join array elements with line breaks to display multi-line response
+            return replyArray.join("\n");
+        }
+    </script>
+</body>
+</html>
